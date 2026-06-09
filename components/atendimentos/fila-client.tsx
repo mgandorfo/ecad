@@ -208,9 +208,6 @@ export function FilaClient() {
                   </TableCell>
                   <TableCell>
                     <p className="font-medium">{a.beneficiario?.nome ?? "—"}</p>
-                    <p className="text-xs text-muted-foreground font-mono">
-                      {a.beneficiario?.cpf}
-                    </p>
                   </TableCell>
                   <TableCell>
                     <p className="text-sm">{a.setor?.codigo}</p>

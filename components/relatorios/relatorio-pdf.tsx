@@ -83,10 +83,9 @@ const styles = StyleSheet.create({
     color: "#9ca3af",
   },
   // Larguras das colunas (soma = 100%)
-  colBeneficiario: { width: "22%" },
-  colCpf:          { width: "10%" },
-  colSetor:        { width: "12%" },
-  colServico:      { width: "14%" },
+  colBeneficiario: { width: "28%" },
+  colSetor:        { width: "14%" },
+  colServico:      { width: "16%" },
   colStatus:       { width: "10%" },
   colServidor:     { width: "12%" },
   colPrioridade:   { width: "8%" },
@@ -199,7 +198,6 @@ export function RelatorioPDF({ atendimentos, filtroDesc }: RelatorioPDFProps) {
           {/* Cabeçalho da tabela */}
           <View style={styles.cabecalho}>
             <Text style={[styles.cabecalhoCell, styles.colBeneficiario]}>Beneficiário</Text>
-            <Text style={[styles.cabecalhoCell, styles.colCpf]}>CPF</Text>
             <Text style={[styles.cabecalhoCell, styles.colSetor]}>Setor</Text>
             <Text style={[styles.cabecalhoCell, styles.colServico]}>Serviço</Text>
             <Text style={[styles.cabecalhoCell, styles.colStatus]}>Status</Text>
@@ -217,9 +215,6 @@ export function RelatorioPDF({ atendimentos, filtroDesc }: RelatorioPDFProps) {
             >
               <Text style={[styles.cell, styles.colBeneficiario]}>
                 {a.beneficiario?.nome ?? "—"}
-              </Text>
-              <Text style={[styles.cell, styles.colCpf]}>
-                {a.beneficiario?.cpf ?? ""}
               </Text>
               <Text style={[styles.cell, styles.colSetor]}>
                 {a.setor?.nome ?? "—"}

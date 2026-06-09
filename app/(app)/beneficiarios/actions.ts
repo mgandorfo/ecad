@@ -3,22 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { validateCpf, stripCpf } from "@/lib/utils/cpf";
 import type { Beneficiario } from "@/lib/types";
 
 const schema = z.object({
   nome: z.string().min(3, "Nome deve ter ao menos 3 caracteres").max(150),
-  cpf: z
-    .string()
-    .min(1, "CPF obrigatório")
-    .refine((v) => validateCpf(v), "CPF inválido"),
-  logradouro: z.string().max(200).optional(),
-  numero: z.string().max(10).optional(),
-  complemento: z.string().max(100).optional(),
-  bairro: z.string().max(100).optional(),
-  cidade: z.string().max(100).optional(),
-  uf: z.string().length(2, "UF inválida").or(z.literal("")).optional(),
-  cep: z.string().max(9).optional(),
   prioritario: z.boolean().default(false),
 });
 
@@ -44,12 +32,7 @@ export async function listarBeneficiarios(
     .order("nome");
 
   if (search.trim()) {
-    const cpfDigits = search.replace(/\D/g, "");
-    if (cpfDigits.length >= 3) {
-      query = query.or(`nome.ilike.%${search}%,cpf.ilike.%${cpfDigits}%`);
-    } else {
-      query = query.ilike("nome", `%${search}%`);
-    }
+    query = query.ilike("nome", `%${search}%`);
   }
 
   const { data, error, count } = await query.range(from, to);
@@ -84,22 +67,12 @@ export async function criarBeneficiario(raw: BeneficiarioFormData): Promise<Acti
     .from("beneficiarios")
     .insert({
       nome: parsed.data.nome,
-      cpf: stripCpf(parsed.data.cpf),
-      logradouro: parsed.data.logradouro || null,
-      numero: parsed.data.numero || null,
-      complemento: parsed.data.complemento || null,
-      bairro: parsed.data.bairro || null,
-      cidade: parsed.data.cidade || null,
-      uf: parsed.data.uf || null,
-      cep: parsed.data.cep ? parsed.data.cep.replace(/\D/g, "") : null,
       prioritario: parsed.data.prioritario,
     })
     .select()
     .single();
 
   if (error) {
-    if (error.code === "23505") return { ok: false, error: "Já existe um beneficiário com este CPF." };
-    if (error.code === "23514") return { ok: false, error: "CPF inválido." };
     console.error("[criarBeneficiario]", error.message);
     return { ok: false, error: "Falha ao salvar beneficiário. Tente novamente." };
   }
@@ -119,14 +92,6 @@ export async function atualizarBeneficiario(id: string, raw: BeneficiarioFormDat
     .from("beneficiarios")
     .update({
       nome: parsed.data.nome,
-      cpf: stripCpf(parsed.data.cpf),
-      logradouro: parsed.data.logradouro || null,
-      numero: parsed.data.numero || null,
-      complemento: parsed.data.complemento || null,
-      bairro: parsed.data.bairro || null,
-      cidade: parsed.data.cidade || null,
-      uf: parsed.data.uf || null,
-      cep: parsed.data.cep ? parsed.data.cep.replace(/\D/g, "") : null,
       prioritario: parsed.data.prioritario,
       atualizado_em: new Date().toISOString(),
     })
@@ -135,8 +100,6 @@ export async function atualizarBeneficiario(id: string, raw: BeneficiarioFormDat
     .single();
 
   if (error) {
-    if (error.code === "23505") return { ok: false, error: "Já existe um beneficiário com este CPF." };
-    if (error.code === "23514") return { ok: false, error: "CPF inválido." };
     console.error("[atualizarBeneficiario]", error.message);
     return { ok: false, error: "Falha ao atualizar beneficiário. Tente novamente." };
   }

@@ -109,14 +109,6 @@ export type Database = {
         Row: {
           id: string;
           nome: string;
-          cpf: string;
-          logradouro: string;
-          numero: string;
-          complemento: string | null;
-          bairro: string;
-          cidade: string;
-          uf: string;
-          cep: string | null;
           prioritario: boolean;
           criado_em: string;
           atualizado_em: string;
@@ -124,14 +116,6 @@ export type Database = {
         Insert: {
           id?: string;
           nome: string;
-          cpf: string;
-          logradouro: string;
-          numero: string;
-          complemento?: string | null;
-          bairro: string;
-          cidade?: string;
-          uf?: string;
-          cep?: string | null;
           prioritario?: boolean;
           criado_em?: string;
           atualizado_em?: string;
@@ -139,14 +123,6 @@ export type Database = {
         Update: {
           id?: string;
           nome?: string;
-          cpf?: string;
-          logradouro?: string;
-          numero?: string;
-          complemento?: string | null;
-          bairro?: string;
-          cidade?: string;
-          uf?: string;
-          cep?: string | null;
           prioritario?: boolean;
           criado_em?: string;
           atualizado_em?: string;

@@ -11,7 +11,6 @@ import { ptBR } from "date-fns/locale";
 import { BeneficiarioForm, type BeneficiarioFormData } from "./beneficiario-form";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -36,25 +35,12 @@ function InfoRow({ label, value }: { label: string; value?: string }) {
 interface Props {
   beneficiario: Beneficiario;
   atendimentos: Atendimento[];
-  cpfFormatado: string;
 }
 
-export function BeneficiarioDetailClient({ beneficiario, atendimentos, cpfFormatado }: Props) {
+export function BeneficiarioDetailClient({ beneficiario, atendimentos }: Props) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const [editing, setEditing] = useState(false);
-
-  const enderecoCompleto = [
-    beneficiario.logradouro,
-    beneficiario.numero,
-    beneficiario.complemento,
-    beneficiario.bairro,
-    beneficiario.cidade,
-    beneficiario.uf,
-    beneficiario.cep,
-  ]
-    .filter(Boolean)
-    .join(", ");
 
   async function handleSave(data: BeneficiarioFormData) {
     startTransition(async () => {
@@ -73,7 +59,7 @@ export function BeneficiarioDetailClient({ beneficiario, atendimentos, cpfFormat
     <div className="flex flex-col gap-6">
       <PageHeader
         title={editing ? "Editar Beneficiário" : beneficiario.nome}
-        description={editing ? "Atualize os dados do beneficiário" : `CPF: ${cpfFormatado}`}
+        description={editing ? "Atualize os dados do beneficiário" : undefined}
         actions={
           <div className="flex items-center gap-2">
             <Link
@@ -114,16 +100,9 @@ export function BeneficiarioDetailClient({ beneficiario, atendimentos, cpfFormat
               Dados pessoais
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <div className="col-span-2">
+              <div className="col-span-2 sm:col-span-3">
                 <InfoRow label="Nome Completo" value={beneficiario.nome} />
               </div>
-              <InfoRow label="CPF" value={cpfFormatado} />
-              <div className="col-span-2 sm:col-span-3">
-                <InfoRow label="Endereço Completo" value={enderecoCompleto} />
-              </div>
-              <InfoRow label="CEP" value={beneficiario.cep ?? undefined} />
-              <InfoRow label="Cidade" value={beneficiario.cidade ?? undefined} />
-              <InfoRow label="UF" value={beneficiario.uf ?? undefined} />
             </div>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
               <CalendarIcon className="size-3.5" />

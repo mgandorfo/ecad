@@ -8,7 +8,6 @@ import { listarBeneficiarios } from "@/app/(app)/beneficiarios/actions";
 import type { Beneficiario } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatCpf } from "@/lib/utils/cpf";
 
 interface BeneficiarioAutocompleteProps {
   value: Beneficiario | null;
@@ -90,9 +89,6 @@ export function BeneficiarioAutocomplete({
         <Label htmlFor={inputId}>Beneficiário</Label>
         <div className="flex items-center gap-2 rounded-md border border-input bg-muted/40 px-3 py-2 text-sm">
           <span className="flex-1 font-medium">{value.nome}</span>
-          <span className="text-muted-foreground font-mono text-xs">
-            {formatCpf(value.cpf)}
-          </span>
           {!disabled && (
             <button
               type="button"
@@ -138,9 +134,6 @@ export function BeneficiarioAutocomplete({
                 }}
               >
                 <span className="font-medium">{b.nome}</span>
-                <span className="text-muted-foreground font-mono text-xs ml-3">
-                  {formatCpf(b.cpf)}
-                </span>
               </li>
             ))}
           </ul>
@@ -180,7 +173,7 @@ export function BeneficiarioAutocomplete({
         <Input
           id={inputId}
           className="pl-8"
-          placeholder="Buscar por nome ou CPF..."
+          placeholder="Buscar por nome..."
           value={query}
           disabled={disabled}
           aria-invalid={!!error}

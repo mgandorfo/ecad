@@ -12,7 +12,3 @@ export function formatDateTime(date: string | Date) {
 export function formatRelative(date: string | Date) {
   return formatDistanceToNow(new Date(date), { addSuffix: true, locale: ptBR });
 }
-
-export function formatCPF(cpf: string) {
-  return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
-}
