@@ -22,7 +22,7 @@ E-CAD é uma plataforma web para gestão de atendimentos do CAD (Cadastro Único
 |---|---|
 | **Administrador** | Acesso total — usuários, setores, serviços, status, relatórios, dashboard |
 | **Entrevistador** | Lista de espera (sem entrevistadores), seus próprios atendimentos, dashboard e relatórios próprios, cadastro de beneficiários, inserção de atendimentos |
-| **Recepcionista** | Cadastro de beneficiários e inserção de novos atendimentos |
+| **Recepcionista** | Cadastro de beneficiários, inserção de novos atendimentos, Dashboard e Relatórios com dados de todos os entrevistadores |
 | **Vigilância** | Somente leitura — Relatórios e Dashboards completos (auditoria externa) |
 
 RLS do Supabase deve enforçar essas permissões no banco de dados. Nunca confiar apenas na UI para controle de acesso.
@@ -35,14 +35,17 @@ RLS do Supabase deve enforçar essas permissões no banco de dados. Nunca confia
 - Redirecionamento pós-login conforme role
 
 ### Beneficiários
-- Campos: Nome Completo, CPF, Endereço completo
+- Campo único: Nome Completo — a unidade não coleta CPF nem dados de endereço
 - CRUD pelo Administrador, Entrevistador e Recepcionista
+- Cadastro rápido inline na tela de Nova Chegada: botão "Cadastrar novo beneficiário" abre Sheet sem perder contexto, selecionando automaticamente após salvar
 
 ### Atendimentos
-- Campos obrigatórios: Setor, Serviço, Status, Servidor responsável, Data, Prioridade (boolean), Anotações
+- Campos obrigatórios na criação: Setor, Status, Data, Prioridade (boolean)
+- Serviço é opcional na criação (Nova Chegada): Recepcionista escolhe apenas o Setor; Entrevistador define o Serviço ao assumir o atendimento via card editável na tela de detalhe
 - Fila com ordem por prioridade
 - Entrevistador assume atendimento da lista de espera
 - Troca de status e conclusão pelo Entrevistador
+- Anotações opcionais
 
 ### Cadastros de Suporte (Admin)
 - **Setores**: Código + Nome

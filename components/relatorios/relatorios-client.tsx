@@ -139,12 +139,11 @@ export function RelatoriosClient({
 
   function exportarCSV() {
     const cabecalho = [
-      "Beneficiário", "CPF", "Setor", "Serviço", "Status",
+      "Beneficiário", "Setor", "Serviço", "Status",
       "Servidor", "Prioridade", "Data", "Concluído em",
     ];
     const linhas = atendimentos.map((a) => [
       a.beneficiario?.nome ?? "",
-      a.beneficiario?.cpf ?? "",
       a.setor?.nome ?? "",
       a.servico?.nome ?? "",
       a.status?.nome ?? "",
@@ -193,8 +192,8 @@ export function RelatoriosClient({
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" aria-hidden="true" />
           <Input
-            aria-label="Buscar por beneficiário ou CPF"
-            placeholder="Buscar beneficiário ou CPF..."
+            aria-label="Buscar por beneficiário"
+            placeholder="Buscar beneficiário..."
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && aplicarFiltros()}
@@ -352,7 +351,6 @@ export function RelatoriosClient({
                 <TableRow key={a.id}>
                   <TableCell>
                     <div className="font-medium text-sm">{a.beneficiario?.nome ?? "—"}</div>
-                    <div className="text-xs text-muted-foreground">{a.beneficiario?.cpf ?? ""}</div>
                   </TableCell>
                   <TableCell className="text-sm">{a.setor?.nome ?? "—"}</TableCell>
                   <TableCell className="text-sm">{a.servico?.nome ?? "—"}</TableCell>

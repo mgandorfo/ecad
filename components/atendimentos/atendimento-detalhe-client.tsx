@@ -9,7 +9,6 @@ import {
   SaveIcon,
   UserCheckIcon,
   ClockIcon,
-  MapPinIcon,
   RefreshCwIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -61,7 +60,6 @@ import {
 import { StatusBadge } from "@/components/atendimentos/status-badge";
 import { PrioridadeBadge } from "@/components/atendimentos/prioridade-badge";
 import { formatDateTime } from "@/lib/format";
-import { formatCpf } from "@/lib/utils/cpf";
 
 interface AtendimentoDetalheClientProps {
   atendimento: AtendimentoComJoins;
@@ -168,10 +166,6 @@ export function AtendimentoDetalheClient({
   }
 
   const b = atendimento.beneficiario;
-  const cidadeUf = b.cidade && b.uf ? `${b.cidade}/${b.uf}` : (b.cidade ?? b.uf ?? null);
-  const endereco = [b.logradouro, b.numero, b.complemento, b.bairro, cidadeUf]
-    .filter(Boolean)
-    .join(", ");
 
   const entrevistadoresFiltrados = entrevistadores.filter(
     (e) => atendimento.servidor_id === null || e.id !== atendimento.servidor_id
@@ -370,16 +364,7 @@ export function AtendimentoDetalheClient({
             <CardContent className="flex flex-col gap-3 text-sm">
               <div>
                 <p className="font-semibold">{b.nome}</p>
-                <p className="text-muted-foreground font-mono text-xs mt-0.5">
-                  {formatCpf(b.cpf)}
-                </p>
               </div>
-              {endereco && (
-                <div className="flex gap-1.5 text-muted-foreground">
-                  <MapPinIcon className="size-3.5 mt-0.5 shrink-0" />
-                  <p className="text-xs">{endereco}</p>
-                </div>
-              )}
               <Link
                 href={`/beneficiarios/${b.id}`}
                 className={buttonVariants({ variant: "outline", size: "sm" })}

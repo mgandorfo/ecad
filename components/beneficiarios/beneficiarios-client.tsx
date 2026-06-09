@@ -21,7 +21,6 @@ import {
 } from "@/components/ui/table";
 import { DeleteConfirmDialog } from "@/components/admin/delete-confirm-dialog";
 import { RowActions } from "@/components/admin/row-actions";
-import { formatCpf } from "@/lib/utils/cpf";
 
 const PAGE_SIZE = 10;
 
@@ -75,10 +74,6 @@ export function BeneficiariosClient({ initialItems, initialTotal }: Props) {
     });
   }
 
-  function enderecoResumido(b: Beneficiario) {
-    return [b.logradouro, b.numero, b.bairro].filter(Boolean).join(", ");
-  }
-
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -95,7 +90,7 @@ export function BeneficiariosClient({ initialItems, initialTotal }: Props) {
       <div className="relative max-w-sm">
         <SearchIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
         <Input
-          placeholder="Buscar por nome ou CPF..."
+          placeholder="Buscar por nome..."
           className="pl-8"
           value={search}
           onChange={(e) => handleSearchChange(e.target.value)}
@@ -107,16 +102,13 @@ export function BeneficiariosClient({ initialItems, initialTotal }: Props) {
           <TableHeader>
             <TableRow>
               <TableHead>Nome</TableHead>
-              <TableHead>CPF</TableHead>
-              <TableHead>Endereço</TableHead>
-              <TableHead>Cidade / UF</TableHead>
               <TableHead className="w-10" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {initialItems.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className="p-0">
+                <TableCell colSpan={2} className="p-0">
                   <EmptyState
                     icon={<UserIcon className="size-5" />}
                     title={search ? "Nenhum beneficiário encontrado" : "Nenhum beneficiário cadastrado"}
@@ -148,11 +140,6 @@ export function BeneficiariosClient({ initialItems, initialTotal }: Props) {
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); router.push(`/beneficiarios/${b.id}`); } }}
                 >
                   <TableCell className="font-medium">{b.nome}</TableCell>
-                  <TableCell className="font-mono text-sm">{formatCpf(b.cpf)}</TableCell>
-                  <TableCell className="text-muted-foreground text-sm">{enderecoResumido(b)}</TableCell>
-                  <TableCell className="text-muted-foreground text-sm">
-                    {b.cidade && b.uf ? `${b.cidade} / ${b.uf}` : (b.cidade ?? b.uf ?? "—")}
-                  </TableCell>
                   <TableCell onClick={(e) => e.stopPropagation()}>
                     <RowActions
                       onEdit={() => router.push(`/beneficiarios/${b.id}`)}

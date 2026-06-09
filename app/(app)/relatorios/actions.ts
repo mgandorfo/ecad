@@ -50,12 +50,6 @@ function mapRow(r: ViewRow): Atendimento {
       ? {
           id: r.beneficiario_id as string,
           nome: r.beneficiario_nome as string,
-          cpf: r.beneficiario_cpf as string,
-          logradouro: "",
-          numero: "",
-          bairro: "",
-          cidade: "",
-          uf: "",
           prioritario: false,
           criado_em: "",
           atualizado_em: "",
@@ -110,9 +104,7 @@ function aplicarFiltros(
   if (filtros.busca) {
     const buscaSanitizada = sanitizarBusca(filtros.busca);
     if (buscaSanitizada) {
-      query = query.or(
-        `beneficiario_nome.ilike.%${buscaSanitizada}%,beneficiario_cpf.ilike.%${buscaSanitizada}%`
-      );
+      query = query.ilike("beneficiario_nome", `%${buscaSanitizada}%`);
     }
   }
   if (filtros.setorId) query = query.eq("setor_id", filtros.setorId);

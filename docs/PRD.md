@@ -18,7 +18,7 @@ Construir o E-Cad, plataforma web para gestao de atendimentos do CAD, com area p
 - Landing Page
 - Onboarding do Usuário
 
-cadastro de beneficiarios: dados basicos como Nome Completo, CPF, endereço completo
+cadastro de beneficiarios: Nome Completo (a unidade nao coleta CPF nem endereço)
 Cadastro de Serviços: com codigo e nome
 Cadastro de Setores: com Codigo e Nome
 dashoboard com Graficos e filtros
@@ -30,7 +30,7 @@ Gestao do atendimento pelo Entrevistador
 
 - **Administrador**: Acesso a tudo
 - **Entrevistadores**: Acesso a lista e seus proprios atendimentos, alem de Dashboard e relatorios de seus proprios atendimentos, e cadastro de beneficiarios, inserçao de novos atendimentos
-- **Recepcionista**: cadastro de beneficiarios e inserçao de novos atendimentos
+- **Recepcionista**: cadastro de beneficiários e inserção de novos atendimentos; Dashboard e Relatórios com dados de todos os entrevistadores; ao criar Nova Chegada escolhe apenas o Setor (Serviço definido pelo Entrevistador ao assumir); pode cadastrar beneficiário novo inline sem sair do formulário
 - **Vigilancia**: Acesso completo a Relatorios e Dashboards apenas (Auditoria Externa)
 
 ## 5. TECHNICAL STACK
